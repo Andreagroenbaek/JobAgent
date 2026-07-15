@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>JobAgenten – Karriere i Agger</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root{
+    --bg: #EEF1F4;
+    --surface: #FFFFFF;
+    --border: #DCE2E8;
+    --navy: #123A63;
+    --navy-deep: #0D2A49;
+    --navy-soft: #4C6E93;
+    --accent: #E1662C;
+    --accent-dark: #C2531F;
+    --accent-tint: #FDECE1;
+    --success: #1E8A5C;
+    --success-tint: #E4F5EC;
+    --text: #1D2530;
+    --text-muted: #667081;
+    --tag-bg: #EEF2F6;
+    --locked-bg: #F4F5F7;
+  }
+
+  *{ box-sizing: border-box; }
+  html, body{ margin:0; padding:0; }
+  body{
+    min-height:100vh;
+    background: var(--bg);
+    font-family: 'Inter', -apple-system, Segoe UI, Roboto, sans-serif;
+    color: var(--text);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .topbar{
+    width:100%;
+    background: var(--navy);
+    color:#fff;
+    padding: 14px 18px;
+  }
+  .topbar-inner{
+    max-width: 520px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+  }
+  .brand{ display:flex; align-items:baseline; gap:8px; }
+  .brand-mark{
+    width: 26px; height:26px;
+    background: var(--accent);
+    border-radius: 5px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+    font-size: 14px;
+    color:#fff;
+  }
+  .brand-name{ font-weight:800; font-size: 17px; letter-spacing: -0.2px; }
+  .session-chip{
+    font-size: 11px;
+    background: rgba(255,255,255,0.12);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+
+  .substrip{
+    width:100%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+  }
+  .substrip-inner{ max-width: 520px; margin: 0 auto; }
+  .breadcrumb{
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight:500;
+    margin-bottom: 6px;
+  }
+  .breadcrumb b{ color: var(--navy); }
+  .progressbar-track{
+    height:6px;
+    background: var(--tag-bg);
+    border-radius: 4px;
+    overflow:hidden;
+  }
+  .progressbar-fill{
+    height:100%;
+    background: var(--accent);
+    border-radius: 4px;
+    transition: width 0.25s ease;
+  }
+
+  main{ width:100%; max-width: 520px; padding: 20px 16px 40px; flex:1; }
+
+  .card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 22px;
+    box-shadow: 0 1px 3px rgba(13,42,73,0.06);
+  }
+
+  .eyebrow{
+    font-size: 12px;
+    font-weight:700;
+    color: var(--accent-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+  }
+  h1.title{
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy-deep);
+    margin: 0 0 4px;
+    letter-spacing: -0.3px;
+  }
+  h2.job-title{
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--navy-deep);
+    margin: 2px 0 10px;
+    letter-spacing: -0.3px;
+  }
+  p{ font-size: 15px; line-height: 1.6; color: var(--text); }
+  p.muted{ color: var(--text-muted); font-size: 13.5px; }
+
+  .tags{ display:flex; flex-wrap:wrap; gap:6px; margin: 10px 0 14px; }
+  .tag{
+    font-size: 12px;
+    font-weight:600;
+    background: var(--tag-bg);
+    color: var(--navy-soft);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .tag.success{ background: var(--success-tint); color: var(--success); }
+
+  .section-label{
+    font-size: 11px;
+    font-weight:700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    margin: 16px 0 8px;
+  }
+  .desc-box{
+    background: #FAFBFC;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .desc-box ol{ margin: 4px 0 0; padding-left: 20px; }
+  .desc-box li{ margin-bottom: 9px; font-size: 15px; line-height:1.5; }
+  .desc-box li:last-child{ margin-bottom:0; }
+
+  label{
+    display:block;
+    font-size: 13px;
+    font-weight:600;
+    color: var(--navy-deep);
+    margin: 14px 0 6px;
+  }
+  label:first-of-type{ margin-top: 4px; }
+  input[type=text], textarea{
+    width:100%;
+    font-family:'Inter', sans-serif;
+    font-size: 15px;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #FAFBFC;
+    color: var(--text);
+    resize: vertical;
+  }
+  input[type=text]:focus, textarea:focus{
+    outline: none;
+    border-color: var(--navy-soft);
+    box-shadow: 0 0 0 3px rgba(76,110,147,0.15);
+  }
+  .hint{ font-size: 12px; color: var(--text-muted); margin-top:4px; }
+
+  .btn{
+    display:block;
+    width:100%;
+    margin-top: 20px;
+    padding: 13px 16px;
+    background: var(--accent);
+    color:#fff;
+    border:none;
+    border-radius: 6px;
+    font-family:'Inter', sans-serif;
+    font-weight:700;
+    font-size: 15px;
+    cursor:pointer;
+    transition: background 0.15s ease, transform 0.06s ease;
+  }
+  .btn:hover{ background: var(--accent-dark); }
+  .btn:active{ transform: scale(0.99); }
+  .btn:focus-visible{ outline: 3px solid var(--navy-soft); outline-offset:2px; }
+
+  .listing{
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 14px;
+    margin-bottom: 10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 10px;
+    background: #FAFBFC;
+  }
+  .listing.locked{ background: var(--locked-bg); opacity: 0.7; }
+  .listing.done{ background: var(--success-tint); border-color: #CFE8DB; }
+  .listing-info .listing-title{ font-weight:700; font-size:15px; color: var(--navy-deep); }
+  .listing-info .listing-sub{ font-size:12.5px; color: var(--text-muted); margin-top:2px; }
+  .listing-cta{
+    background: var(--navy);
+    color:#fff;
+    border:none;
+    font-family:'Inter', sans-serif;
+    font-weight:700;
+    font-size: 13px;
+    padding: 9px 14px;
+    border-radius: 5px;
+    cursor:pointer;
+    white-space: nowrap;
+  }
+  .listing-cta:hover{ background: var(--navy-deep); }
+  .listing-cta:focus-visible{ outline: 3px solid var(--accent); outline-offset:2px; }
+
+  .check-circle{
+    width:56px; height:56px;
+    border-radius:50%;
+    background: var(--success-tint);
+    display:flex; align-items:center; justify-content:center;
+    margin: 0 0 14px;
+  }
+  .check-circle svg{ width:28px; height:28px; }
+
+  footer{
+    max-width: 520px;
+    width:100%;
+    text-align:center;
+    padding: 4px 16px 30px;
+  }
+  footer button{
+    background:none; border:none;
+    color: var(--text-muted);
+    font-family:'Inter', sans-serif;
+    font-size: 12px;
+    text-decoration: underline;
+    cursor:pointer;
+    opacity:0.7;
+  }
+  footer button:hover{ opacity:1; color: var(--navy); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">JA</span>
+      <span class="brand-name">JobAgenten</span>
+    </div>
+    <span id="sessionChip" class="session-chip" style="display:none;"></span>
+  </div>
+</div>
+
+<div class="substrip">
+  <div class="substrip-inner">
+    <div class="breadcrumb" id="breadcrumb">Forside</div>
+    <div class="progressbar-track"><div class="progressbar-fill" id="progressFill" style="width:0%;"></div></div>
+  </div>
+</div>
+
+<main>
+  <div class="card" id="card"></div>
+</main>
+
+<footer>
+  <button onclick="resetAll()">Nulstil hele forløbet</button>
+</footer>
+
+<script>
+  // Posts 1–7: open in any order, from the very start (matches the physical map).
+  const ROTATING = [
+    {
+      job: "Skiguide",
+      tags: ["Sæsonarbejde", "Agger", "Fuldtid"],
+      task: `<p>Lav den bedste afterski-dans, I kan finde på. Alt afhænger af overbevisning – ikke koordination.</p>`
+    },
+    {
+      job: "Børnehavemedhjælper",
+      tags: ["Pædagogisk", "Agger", "Deltid"],
+      task: `<p>Lav det bedste korte eventyr. Det skal indeholde <strong>alle</strong> følgende ord:</p>
+             <div class="desc-box"><ol>
+               <li>Hullet</li>
+               <li>Bodil</li>
+               <li>Party-taxa</li>
+               <li>4. modul</li>
+             </ol></div>`
+    },
+    {
+      job: "Telefonsælger",
+      tags: ["Salg", "Agger", "Provision"],
+      task: `<p>Lav den bedste salgstale for en <strong>"heavy-agger-is"</strong>. Sælg den, som om jeres liv afhang af det.</p>`
+    },
+    {
+      job: "Lærervikar",
+      tags: ["Undervisning", "Agger", "Vikariat"],
+      task: `<p>Svar på følgende spørgsmål om Agger:</p>
+             <div class="desc-box"><ol>
+               <li>Hvis man er fra Agger og snakker sin egns dialekt, hvad snakker man så?</li>
+               <li>Hvilken region og kommune ligger Agger i?</li>
+               <li>I 1986 blev der lavet en DR-dokumentar om unge mennesker fra Agger, der senere blev fulgt op af nye afsnit lavet af Anders Agger. Hvad hedder dokumentaren?</li>
+               <li>Agger er en lille prik på Danmarkskortet, men har banet sig vej helt ind i Michelin-guiden. Hvad hedder den restaurant i Agger, der har en michelin-stjerne?</li>
+               <li>Hvad betyder "Agger"? Hint: svaret kan findes i landskabet.</li>
+             </ol></div>`
+    },
+    {
+      job: "Sommerguide",
+      tags: ["Turisme", "Agger", "Sæson"],
+      task: `<p>Fortæl om en seværdighed i Agger – på den mest overbevisende måde, I overhovedet kan.</p>`
+    },
+    {
+      job: "Butikjob",
+      tags: ["Detail", "Agger", "Deltid"],
+      task: `<p>Find hurtigst muligt fem varer i Min Købmand Agger, som I vil bruge i en drink senere (som <strong>ikke</strong> er alkohol).</p>`
+    },
+    {
+      job: "Piccoline",
+      tags: ["Service", "Agger", "Deltid"],
+      task: `<p><em>Opgaven til denne post mangler stadig – husk at udfylde den, før løbet går i gang.</em></p>`
+    }
+  ];
+
+  // Post 8 — the finale. Locked until posts 1–7 are all done.
+  const CAFE = {
+    job: "Cafémedarbejder",
+    tags: ["Service", "Agger", "Finale"],
+    task: `<p>Lav den lækreste sommerdrink, I kan komponere på stedet – gerne med det, I samlede sammen hos købmanden.</p>`
+  };
+
+  const POSTS = ROTATING.concat([CAFE]);
+  const TOTAL = POSTS.length;
+
+  let cv = null;                         // { teamName, members, skill }
+  let completed = new Array(TOTAL).fill(false);
+  let activeIndex = null;                // which post is currently open in ready/task/thanks
+  let phase = "cv";                      // cv | cvDone | overview | ready | task | thanks | complete
+
+  const cardEl = document.getElementById("card");
+  const breadcrumbEl = document.getElementById("breadcrumb");
+  const progressFillEl = document.getElementById("progressFill");
+  const sessionChipEl = document.getElementById("sessionChip");
+
+  function isCafeUnlocked(){
+    return completed.slice(0, TOTAL - 1).every(Boolean);
+  }
+  function isOpenForApplication(i){
+    if(completed[i]) return false;
+    if(i === TOTAL - 1) return isCafeUnlocked();
+    return true;
+  }
+  function doneCount(){
+    return completed.filter(Boolean).length;
+  }
+
+  function updateChrome(){
+    if(cv && cv.teamName){
+      sessionChipEl.style.display = "inline-block";
+      sessionChipEl.textContent = "Logget ind som: " + cv.teamName;
+    } else {
+      sessionChipEl.style.display = "none";
+    }
+
+    let crumb = "Forside";
+    let pct = Math.round((doneCount() / TOTAL) * 100);
+    if(phase === "cv") crumb = "Forside <b>/</b> Opret CV";
+    if(phase === "cvDone") crumb = "Forside <b>/</b> CV oprettet";
+    if(phase === "overview") crumb = "Forside <b>/</b> Ledige stillinger";
+    if(phase === "ready" || phase === "task" || phase === "thanks"){
+      crumb = "Forside <b>/</b> Samtale " + (activeIndex+1) + " af " + TOTAL;
+    }
+    if(phase === "complete"){ crumb = "Forside <b>/</b> Mine ansøgninger"; pct = 100; }
+
+    breadcrumbEl.innerHTML = crumb;
+    progressFillEl.style.width = pct + "%";
+  }
+
+  function render(){
+    updateChrome();
+
+    if(phase === "cv"){
+      cardEl.innerHTML = `
+        <div class="eyebrow">Trin 1 af 2</div>
+        <h1 class="title">Opret jeres CV</h1>
+        <p class="muted">I skal have et CV liggende, før I kan søge stillingerne i Agger.</p>
+
+        <label for="teamName">Holdnavn</label>
+        <input type="text" id="teamName" placeholder="fx Team Guldkorn">
+
+        <label for="members">Kandidater (ét navn pr. linje)</label>
+        <textarea id="members" rows="3" placeholder="Navn 1&#10;Navn 2&#10;Navn 3"></textarea>
+
+        <label for="skill">Jeres stærkeste kompetence</label>
+        <input type="text" id="skill" placeholder="fx uovertruffen replikevne">
+        <div class="hint">Bruges ikke til noget – men det ser godt ud på CV'et.</div>
+
+        <button class="btn" onclick="submitCv()">Gem CV og fortsæt</button>
+      `;
+      return;
+    }
+
+    if(phase === "cvDone"){
+      const membersHtml = cv.members.length
+        ? cv.members.map(m => `<span class="tag">${m}</span>`).join("")
+        : "";
+      cardEl.innerHTML = `
+        <div class="check-circle">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#1E8A5C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h1 class="title">CV oprettet</h1>
+        <p class="muted">${cv.teamName} er nu klar til at søge job i Agger.</p>
+        <div class="section-label">Kandidater</div>
+        <div class="tags">${membersHtml || '<span class="tag">Ingen navne angivet</span>'}</div>
+        <button class="btn" onclick="showOverview()">Se ledige stillinger</button>
+      `;
+      return;
+    }
+
+    if(phase === "overview"){
+      let listings = "";
+      for(let i=0;i<TOTAL;i++){
+        const s = POSTS[i];
+        if(completed[i]){
+          listings += `
+            <div class="listing done">
+              <div class="listing-info">
+                <div class="listing-title">${s.job}</div>
+                <div class="listing-sub">Post ${i+1}</div>
+              </div>
+              <span class="tag success">Ansøgt ✓</span>
+            </div>`;
+        } else if(isOpenForApplication(i)){
+          listings += `
+            <div class="listing">
+              <div class="listing-info">
+                <div class="listing-title">Ledig stilling – Post ${i+1}</div>
+                <div class="listing-sub">Klar til ansøgning</div>
+              </div>
+              <button class="listing-cta" onclick="openPost(${i})">Åbn samtale</button>
+            </div>`;
+        } else {
+          listings += `
+            <div class="listing locked">
+              <div class="listing-info">
+                <div class="listing-title">Ledig stilling – Post ${i+1}</div>
+                <div class="listing-sub">Åbner, når post 1–7 er afsluttet</div>
+              </div>
+            </div>`;
+        }
+      }
+      cardEl.innerHTML = `
+        <div class="eyebrow">Status: ${doneCount()} af ${TOTAL} ansøgt</div>
+        <h1 class="title">Ledige stillinger</h1>
+        <p class="muted">Find jeres post på kortet, og tryk ind på den, når I er ankommet.</p>
+        ${listings}
+      `;
+      return;
+    }
+
+    const stop = activeIndex !== null ? POSTS[activeIndex] : null;
+
+    if(phase === "ready"){
+      cardEl.innerHTML = `
+        <div class="eyebrow">Post ${activeIndex+1}</div>
+        <h1 class="title">I er indkaldt til samtale</h1>
+        <p>Bekræft, at I er ankommet til posten og klar til jeres næste jobsamtale.</p>
+        <button class="btn" onclick="revealTask()">Bekræft fremmøde</button>
+      `;
+      return;
+    }
+
+    if(phase === "task"){
+      const tagsHtml = stop.tags.map(t => `<span class="tag">${t}</span>`).join("");
+      cardEl.innerHTML = `
+        <div class="eyebrow">I er til samtale som</div>
+        <h2 class="job-title">${stop.job}</h2>
+        <div class="tags">${tagsHtml}</div>
+        <div class="section-label">Stillingsbeskrivelse</div>
+        <div class="desc-box">${stop.task}</div>
+        <p class="muted" style="margin-top:12px;">Ansøgningsfrist: med det samme.</p>
+        <button class="btn" onclick="finishTask()">Aflever jeres ansøgning</button>
+      `;
+      return;
+    }
+
+    if(phase === "thanks"){
+      const allDone = doneCount() === TOTAL;
+      cardEl.innerHTML = `
+        <div class="check-circle">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#1E8A5C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h1 class="title">Ansøgning modtaget</h1>
+        <p>Mange tak for jeres indsats til samtalen som <strong>${stop.job}</strong>. Vi vender tilbage med svar på, om I har fået jobbet.</p>
+        <button class="btn" onclick="${allDone ? 'showComplete()' : 'showOverview()'}">${allDone ? 'Se jeres ansøgninger' : 'Tilbage til ledige stillinger'}</button>
+      `;
+      return;
+    }
+
+    if(phase === "complete"){
+      let rows = POSTS.map(s => `
+        <div class="listing done">
+          <div class="listing-info">
+            <div class="listing-title">${s.job}</div>
+          </div>
+          <span class="tag success">Godkendt</span>
+        </div>`).join("");
+      cardEl.innerHTML = `
+        <div class="eyebrow">${cv ? cv.teamName : 'Jeres hold'}</div>
+        <h1 class="title">Tillykke – alle ansøgninger er godkendt!</h1>
+        <p class="muted">I har nu været til samtale til alle ${TOTAL} stillinger i Agger.</p>
+        <div class="section-label">Mine ansøgninger</div>
+        <div>${rows}</div>
+      `;
+      return;
+    }
+  }
+
+  function submitCv(){
+    const teamName = document.getElementById("teamName").value.trim() || "Ukendt hold";
+    const membersRaw = document.getElementById("members").value.trim();
+    const members = membersRaw.split("\n").map(s => s.trim()).filter(Boolean);
+    const skill = document.getElementById("skill").value.trim();
+    cv = { teamName, members, skill };
+    phase = "cvDone";
+    render();
+  }
+
+  function showOverview(){
+    phase = "overview";
+    activeIndex = null;
+    render();
+  }
+
+  function openPost(i){
+    activeIndex = i;
+    phase = "ready";
+    render();
+  }
+
+  function revealTask(){
+    phase = "task";
+    render();
+  }
+
+  function finishTask(){
+    completed[activeIndex] = true;
+    phase = "thanks";
+    render();
+  }
+
+  function showComplete(){
+    phase = "complete";
+    render();
+  }
+
+  function resetAll(){
+    cv = null;
+    completed = new Array(TOTAL).fill(false);
+    activeIndex = null;
+    phase = "cv";
+    render();
+  }
+
+  render();
+</script>
+
+</body>
+</html>
